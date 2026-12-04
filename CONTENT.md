@@ -50,8 +50,10 @@ come from the WeftCut product repository. Do not invent features.
   Motif props). New text, captions and Motifs take the tokens at creation;
   `restyle_to_taste` resets placed layers. Built-in Motifs: Lower Third,
   Countdown, Text FX, and the clipping set (Headline, Stamp, Paper, Sticker).
-- A Motif an agent writes is a draft; `install_motif` only proposes, and the
-  user approves or rejects it in the Motifs panel.
+- A Motif an agent writes is a project Motif: it lives in the project folder,
+  plays at once, and each revision is an undoable edit. Saving it to the
+  library is a proposal (`install_motif`) the user approves or rejects in the
+  Motifs panel. Do not call it a draft.
 - Timeline diff compares the current project with its review baseline (project
   opening or last Approve all). Added, removed and modified entities have
   before/after details and timeline highlights. Agent changes are the default;
@@ -62,6 +64,8 @@ come from the WeftCut product repository. Do not invent features.
   follow their covered content, and become outdated when playback in the range
   changes across any track. Users can resolve, dismiss or convert to a marker;
   agents can read statuses and receive feedback about affected open Tacks.
+  On main but not in 0.9.0 (keep off the site until a release ships it): the
+  user creates Tacks too (N + drag) and either side replies in a thread.
 - Activity, review baseline and Tacks last only for the current project opening.
   Tacks are not saved or exported and their management does not enter undo.
 - Review example: ask for Tacks on candidate pauses, review the passages, tell
@@ -74,9 +78,11 @@ come from the WeftCut product repository. Do not invent features.
   uploads nothing, and need not restate the cloud option each time.
 - Export: from the app's export dialog, or by an agent (`start_export`, presets,
   status with the finished output path). Both share one job queue.
-- Recommended connection: the bundled `weftcut-mcp` stdio bridge, which follows
-  app restarts, port changes and token rotation. Settings → Agent supplies the
-  client configuration or connection prompt. HTTP-direct is the fallback:
+- Recommended connection: stdio through the `weftcut` command the app installs
+  (`weftcut mcp`, since 0.8), which follows app restarts, port changes and token
+  rotation, and can start the app when it is closed. Settings → Agent supplies
+  a "Copy setup prompt" the agent configures itself from, and per-client
+  configuration. HTTP-direct is the fallback:
 
 ```json
 {
@@ -94,7 +100,7 @@ come from the WeftCut product repository. Do not invent features.
 - A/B-roll timeline with filmstrips and waveforms; frame-aligned editing with
   SMPTE timecode; blade/trim/move; cross-track groups with auto-paired A/V.
 - Keyframes with bézier easing and an in-timeline curve editor.
-- Effects: per-layer chains (blur, chroma key with live eyedropper).
+- Effects: per-clip chains (blur, chroma key with live eyedropper).
 - Titles & captions: styled text layers; SRT/VTT/ASS import as editable caption
   layers; corpus-wide restyle in one undo step.
 - Motifs: parameterized motion graphics (titles, 2D drawings, 3D scenes) rendered
@@ -183,16 +189,24 @@ mediabunny containers · MCP over streamable HTTP.
   full agent demo — one real MCP session ("Aurora Ridge" teaser: canvas-art
   footage aurora/ridgeline/lakeside/embers), CDP screen capture of the live
   app, idle time between calls cut; ends with the finished cut playing back.
-- assets/video/nle-tour.mp4 (+ .webm, poster): human NLE interactions (~68s) —
-  playback, ruler scrub, zoom, pre-compose into a Group (open it, then ungroup),
-  blade split, trim, keyframe lane, effect chain, Ctrl-K to the export dialog.
+- assets/video/nle-tour.mp4 (+ .webm, poster): human NLE interactions (~74s) on
+  the Aurora Ridge demo project, recaptured 2026-12-04 on app main over a CDP
+  screencast — playback, ruler scrub, zoom, pre-compose into a Group (open it,
+  then undo), blade split, trim, keyframe lane, effect chain, Ctrl-K to the
+  export dialog. Two stretches of an internal "decode resolution" status-bar
+  line were covered with the status line shown just before them.
 - assets/agent-session.json: the real session transcript in terminal shape
   (prompt, agent messages, every tool call with its MCP display name, raw
   params and clipped `⎿` result, errors, closing summary) with timestamps
   remapped to the compressed video timeline.
-- assets/shots/*.webp: 1600w screenshots — editor-hero, timeline-closeup, curve-editor,
-  effects, search-palette, connect-agent, export, captions, motif-live,
-  agent-mode, eyedropper.
+- assets/shots/*.webp: 1600×852 screenshots. Recaptured 2026-12-04 on app main
+  (2370f0001) with `npm run shots` from one invented demo project, "Aurora
+  Ridge" (procedurally rendered footage, scripted captions, a "Demo agent" MCP
+  client for the agent edits): editor-hero, timeline-closeup (1554×300 crop),
+  curve-editor, effects, captions, mixer, search-palette, export, and
+  agent-review (Agent view, Changes tab). The older captures (connect-agent,
+  motif-live, agent-mode, eyedropper, timeline-review.png) were removed with
+  this refresh: nothing referenced them.
 - assets/video/motif-portrait.mp4 (+ motif-portrait-poster.jpg): 4.8-second
   excerpt (10.25–15.05 s) from the existing WeftCut 能力展示 project export.
   A 2D portrait draws stroke by stroke, including hair and accessories.

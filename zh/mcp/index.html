@@ -73,7 +73,7 @@
       "name": "支持哪些 MCP 客户端？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "都支持。最常见的是 Claude Desktop、Cursor 和 Codex，但服务端实现的是标准 MCP，支持随应用提供的 stdio 桥接程序或 HTTP 直连，你自己写的客户端也能接入。"
+        "text": "都支持。最常见的是 Claude Desktop、Cursor 和 Codex，但服务端实现的是标准 MCP，支持随应用提供的 weftcut 命令或 HTTP 直连，你自己写的客户端也能接入。"
       }
     },
     {
@@ -142,9 +142,9 @@
 <p>大多数剪辑软件把 AI 当成一个附加功能：一个按钮，做厂商替你选定的那一件事。WeftCut 的做法是把编辑器本身开放成工具接口，同时一个模型都不内置。智能来自你接入的那个 agent。</p>
 <h2 id="agent">Agent 具体能做什么</h2>
 <p>MCP 工具覆盖时间线操作、动效、字幕、音频、分析、Motif 创作、工程历史、审阅与导出。它们直接修改你在应用里看到的工程。</p>
-<ul><li><strong>时间线</strong>：在 A/B 卷时间线上放置、移动、修剪、切分片段，按 SMPTE 时间码对齐到帧。<code>auto_split_by_shot</code> 在每个镜头切换处下刀，<code>detect_pauses</code> 找出停顿，<code>remove_pauses</code> 将它们剪掉并闭合空隙，整次操作可一步撤销。</li><li><strong>动效</strong>：带贝塞尔缓动的关键帧、切线控制、运动路径与外推。</li><li><strong>画面</strong>：分层特效链，含色度键抠像，以及片段之间的转场。</li><li><strong>文字</strong>：带样式的标题层；<code>apply_subtitles</code> 把 SRT、VTT、ASS 文件铺成可编辑的字幕层，<code>apply_transcripts</code> 对转写出的语音做同样的事。全片字幕的样式可以一步重排、一步撤销。</li><li><strong>Motif</strong>：参数化的动态图形，包括标题、2D 绘制与 3D 场景，预览与导出像素一致。详见 <a href="/zh/motifs/">Motif 说明</a>。</li><li><strong>风格</strong>：工程的视觉风格是数据，而不是模型的习惯。工程文件夹里的 <code>TASTE.md</code> 选定一套风格，并可覆盖它的配色、字体与字幕样式。无论接入哪个 agent，新建的标题、字幕条和字幕都会套用它；<code>restyle_to_taste</code> 能把已放置的图层拉回这套风格。</li><li><strong>音频</strong>：按角色调整增益与静音／独奏、提取原始音频、转写语音与云端配音。</li><li><strong>结构</strong>：嵌套合成、关联音视频、标记与检查点。</li><li><strong>审阅</strong>：<code>create_tacks</code> 把说明和疑问钉在对应的片段上，<code>render_frames</code> 让 agent 看到合成后的画面，<code>check_composition</code> 在交付前按剪辑规范检查成果。</li><li><strong>导出</strong>：<code>start_export</code> 按你的预设渲染成片，并报告输出文件的路径。任务在应用里运行，和你自己发起的导出一样。</li><li><strong>安全网</strong>：一次调用要么整体生效，要么整体被拒绝，被拒绝时会说明原因；agent 的每一步都能像你自己的操作一样撤销与重做。</li></ul>
+<ul><li><strong>时间线</strong>：在 A/B 卷时间线上放置、移动、修剪、切分片段，按 SMPTE 时间码对齐到帧。<code>auto_split_by_shot</code> 在每个镜头切换处下刀，<code>detect_pauses</code> 找出停顿，<code>remove_pauses</code> 将它们剪掉并闭合空隙，整次操作可一步撤销。</li><li><strong>动效</strong>：带贝塞尔缓动的关键帧、切线控制、运动路径与外推。</li><li><strong>画面</strong>：片段特效链，含色度键抠像，以及片段之间的转场。</li><li><strong>文字</strong>：带样式的标题层；<code>apply_subtitles</code> 把 SRT、VTT、ASS 文件铺成可编辑的字幕层，<code>apply_transcripts</code> 对转写出的语音做同样的事。全片字幕的样式可以一步重排、一步撤销。</li><li><strong>Motif</strong>：参数化的动态图形，包括标题、2D 绘制与 3D 场景，预览与导出像素一致。详见 <a href="/zh/motifs/">Motif 说明</a>。</li><li><strong>风格</strong>：工程的视觉风格是数据，而不是模型的习惯。工程文件夹里的 <code>TASTE.md</code> 选定一套风格，并可覆盖它的配色、字体与字幕样式。无论接入哪个 agent，新建的标题、字幕条和字幕都会套用它；<code>restyle_to_taste</code> 能把已放置的图层拉回这套风格。</li><li><strong>音频</strong>：按角色调整增益与静音／独奏、提取原始音频、转写语音与云端配音。</li><li><strong>结构</strong>：嵌套合成、关联音视频、标记与检查点。</li><li><strong>审阅</strong>：<code>create_tacks</code> 把说明和疑问钉在对应的片段上，<code>render_frames</code> 让 agent 看到合成后的画面，<code>check_composition</code> 在交付前按剪辑规范检查成果。</li><li><strong>导出</strong>：<code>start_export</code> 按你的预设渲染成片，并报告输出文件的路径。任务在应用里运行，和你自己发起的导出一样。</li><li><strong>安全网</strong>：一次调用要么整体生效，要么整体被拒绝，被拒绝时会说明原因；agent 的每一步都能像你自己的操作一样撤销与重做。</li></ul>
 <h2 id="s3">一分钟接入</h2>
-<p>打开「设置 → Agent」，复制连接提示或客户端配置。推荐使用随应用提供的 <code>weftcut-mcp</code> 桥接程序，应用重启、端口变化或 token 轮换后配置仍然有效，也无需另装 Node。</p>
+<p>打开「设置 → Agent」，把设置提示粘贴到 agent 的对话里：agent 会自己配置连接，并复制 WeftCut 的 Skill。想手动配置？同一页也列出了各客户端的配置。两种方式都通过应用安装的 <code>weftcut</code> 命令连接，应用重启、端口变化或 token 轮换后配置仍然有效；WeftCut 没开时，agent 也能直接启动它。无需另装 Node。</p>
 <p>无法启动 stdio 服务的客户端仍可使用 HTTP 直连。从应用复制当前的地址与 token，不要写死端口。应用还随附指导剪辑和 Motif 创作的 agent Skill。</p>
 <p>详细配置见<a href="https://github.com/WeftCut/WeftCut/blob/main/docs/mcp.md" rel="noopener">当前连接文档</a>。</p>
 <h2 id="s4">什么会留在本机</h2>
@@ -162,7 +162,7 @@
 <p>如果你从不接入 agent，功能也并不残缺。WeftCut 本身就是完整的桌面非线性剪辑软件：带缩略帧与波形的 A/B 卷时间线、时间线内的贝塞尔曲线编辑器、特效链、带实时吸管的色度键、字幕、Motif、按角色分组的音频混音，以及 H.264、HEVC、10-bit AV1、ProRes、DNxHR 导出。</p>
 <h2 id="s8">常见问题</h2>
 <h3 id="mcp">支持哪些 MCP 客户端？</h3>
-<p>都支持。最常见的是 Claude Desktop、Cursor 和 Codex，但服务端实现的是标准 MCP，支持随应用提供的 stdio 桥接程序或 HTTP 直连，你自己写的客户端也能接入。</p>
+<p>都支持。最常见的是 Claude Desktop、Cursor 和 Codex，但服务端实现的是标准 MCP，支持随应用提供的 <code>weftcut</code> 命令或 HTTP 直连，你自己写的客户端也能接入。</p>
 <h3 id="weftcut-ai">WeftCut 自带 AI 模型吗？</h3>
 <p>安装包不附带模型权重。剪辑智能来自你接入的 agent；可选的语音与视觉工具可使用下载的本地引擎，或你配置的云端服务。</p>
 <h3 id="agent">Agent 会不会把我的工程搞坏？</h3>

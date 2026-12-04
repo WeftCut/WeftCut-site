@@ -92,7 +92,7 @@
   "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/WeftCut/WeftCut/tree/main/docs" },
   "screenshot": [
     "https://weftcut.com/assets/shots/editor-hero.webp",
-    "https://weftcut.com/assets/shots/timeline-review.png",
+    "https://weftcut.com/assets/shots/agent-review.webp",
     "https://weftcut.com/assets/shots/curve-editor.webp",
     "https://weftcut.com/assets/shots/effects.webp",
     "https://weftcut.com/assets/shots/captions.webp",
@@ -103,7 +103,7 @@
     "A/B-roll timeline with filmstrip thumbnails and audio waveforms",
     "Frame-accurate SMPTE timecode editing",
     "Keyframe animation with a bézier curve editor",
-    "Per-layer effect chains including chroma key",
+    "Per-clip effect chains including chroma key",
     "Captions in SRT, VTT and ASS",
     "Animated Motif overlays, scriptable by an agent",
     "Role-based audio mixing",
@@ -156,7 +156,7 @@
     {
       "@type": "Question",
       "name": "Which agents can I connect?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy one snippet from Settings → Agent, paste it into your client, and the agent can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy the setup prompt from Settings → Agent and paste it into your agent; it connects itself and can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence." }
     },
     {
       "@type": "Question",
@@ -342,8 +342,8 @@
         <ul class="cue-list rv" role="list">
           <li>
             <span class="cue-tag">CONNECT</span>
-            <p>Settings → Agent, copy, paste — Claude, Cursor, or any MCP client connects in a
-            minute. WeftCut's built-in Skill harness keeps every step your agent takes within bounds.</p>
+            <p>Copy the setup prompt from Settings → Agent and paste it into Claude, Codex, Cursor or any
+            MCP client — it connects itself. WeftCut's built-in Skill harness keeps every step your agent takes within bounds.</p>
           </li>
           <li>
             <span class="cue-tag">INSIGHT</span>
@@ -368,8 +368,8 @@
       </div>
 
       <figure class="film agent-review-shot rv">
-        <img src="/assets/shots/timeline-review.png" width="1760" height="1077" loading="lazy"
-             alt="Agent view showing added, removed and modified clips in Changes, with change and Tack ranges on the timeline" />
+        <img src="/assets/shots/agent-review.webp" width="1600" height="852" loading="lazy"
+             alt="Agent view after an agent's pass: the preview beside the Changes tab, which lists added, removed and modified clips with Approve all and Revert all" />
         <figcaption>AGENT VIEW — WATCH THE EDIT, REVIEW THE CHANGES</figcaption>
       </figure>
 
@@ -471,12 +471,12 @@
       <div class="feature-grid">
         <article class="fcard fcard-wide rv">
           <figure class="film">
-            <img class="timeline-closeup" src="/assets/shots/timeline-closeup.webp" width="1600" height="202" loading="lazy"
-                 alt="Close-up of the WeftCut timeline: a caption row, clip filmstrips, an audio waveform and a keyframe curve lane" />
+            <img class="timeline-closeup" src="/assets/shots/timeline-closeup.webp" width="1554" height="300" loading="lazy"
+                 alt="Close-up of the WeftCut timeline: markers, a caption row, a Motif title, music waveforms, a B-roll filmstrip and its opacity keyframe curve" />
           </figure>
           <div class="fcard-body">
             <h3>Your story, clear at a glance</h3>
-            <p>A professional timeline that works the way you expect.</p>
+            <p>A/B-roll rows with filmstrips and waveforms, frame-accurate trims, linked audio and video, groups and nested compositions.</p>
           </div>
         </article>
 
@@ -494,22 +494,22 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/effects.webp" width="1600" height="852" loading="lazy"
-                 alt="A blur and chroma key stacked in the effect chain for a selected clip" />
+                 alt="A blur and a brightness effect stacked in the effect chain for a selected B-roll clip" />
           </figure>
           <div class="fcard-body">
             <h3>Per-clip effect chains</h3>
-            <p>Stack, reorder, and fine-tune effects beside the preview.</p>
+            <p>Stack, reorder, and fine-tune effects beside the preview, chroma key with live color picking included.</p>
           </div>
         </article>
 
         <article class="fcard rv">
           <figure class="film">
-            <img src="/assets/shots/eyedropper.webp" width="1600" height="852" loading="lazy"
-                 alt="Picking a chroma-key color straight from the preview with the live eyedropper" />
+            <img src="/assets/shots/mixer.webp" width="1600" height="852" loading="lazy"
+                 alt="The Role Mixer metering dialogue, music and SFX during playback, with music at −6 dB and SFX at −3 dB" />
           </figure>
           <div class="fcard-body">
-            <h3>Chroma key with live picking</h3>
-            <p>Sample the key color from the preview, then refine the result in place.</p>
+            <h3>Mix by role</h3>
+            <p>Balance dialogue, music, SFX, and voiceover with live meters, then cut dead air in one step.</p>
           </div>
         </article>
 
@@ -527,7 +527,7 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/search-palette.webp" width="1600" height="852" loading="lazy"
-                 alt="The Ctrl-K palette matching a search across imported media and the clips already on the timeline" />
+                 alt="The Ctrl-K palette matching one word across a command, imported media, clips on the timeline and a caption" />
           </figure>
           <div class="fcard-body">
             <h3>Global search</h3>
@@ -538,7 +538,7 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/export.webp" width="1600" height="852" loading="lazy"
-                 alt="The export dialog with codec settings: H.264, HEVC, AV1, ProRes and DNxHR" />
+                 alt="The export dialog's video settings: resolution, frame rate, encoder, codec, bit depth and rate control" />
           </figure>
           <div class="fcard-body">
             <h3>Professional export</h3>
@@ -622,7 +622,7 @@
         </li>
         <li>
           <h3>Which agents can I connect?</h3>
-          <p>Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy one snippet from Settings → Agent, paste it into your client, and the agent can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence.</p>
+          <p>Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy the setup prompt from Settings → Agent and paste it into your agent; it connects itself and can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence.</p>
         </li>
         <li>
           <h3>Does it work without an agent?</h3>
