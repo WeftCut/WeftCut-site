@@ -41,7 +41,7 @@ WeftCut brings your agent onto the timeline over standard MCP — real edits, vi
 
 - CONNECT
 
-  Settings → Agent, copy, paste — Claude, Cursor, or any MCP client connects in a minute. WeftCut's built-in Skill harness keeps every step your agent takes within bounds.
+  Copy the setup prompt from Settings → Agent and paste it into Claude, Codex, Cursor or any MCP client — it connects itself. WeftCut's built-in Skill harness keeps every step your agent takes within bounds.
 - INSIGHT
 
   Let the agent look and listen before it cuts: shots, pauses, transcription, scene description. Choose local engines or configure a cloud provider.
@@ -55,7 +55,7 @@ WeftCut brings your agent onto the timeline over standard MCP — real edits, vi
 - “Split this take at every shot change and label the scenes.”
 - “Restyle every caption — larger, with a soft shadow.”
 
-![Agent view showing added, removed and modified clips in Changes, with change and Tack ranges on the timeline](https://weftcut.com/assets/shots/timeline-review.png)
+![Agent view after an agent's pass: the preview beside the Changes tab, which lists added, removed and modified clips with Approve all and Revert all](https://weftcut.com/assets/shots/agent-review.webp)
 
 *AGENT VIEW — WATCH THE EDIT, REVIEW THE CHANGES*
 
@@ -112,7 +112,7 @@ You keep the precision and control of a serious desktop editor. Your agent gets 
 
 *PLAYBACK · SCRUB · GROUP · BLADE · TRIM · KEYFRAMES · EFFECTS · CTRL-K → EXPORT*
 
-![Close-up of the WeftCut timeline: a caption row, clip filmstrips, an audio waveform and a keyframe curve lane](https://weftcut.com/assets/shots/timeline-closeup.webp)
+![Close-up of the WeftCut timeline: markers, a caption row, a Motif title, music waveforms, a B-roll filmstrip and its opacity keyframe curve](https://weftcut.com/assets/shots/timeline-closeup.webp)
 
 ### Your story, clear at a glance
 
@@ -124,17 +124,17 @@ A professional timeline that works the way you expect.
 
 Shape motion with Bézier curves, motion paths, and tangent controls.
 
-![A blur and chroma key stacked in the effect chain for a selected clip](https://weftcut.com/assets/shots/effects.webp)
+![A blur and a brightness effect stacked in the effect chain for a selected B-roll clip](https://weftcut.com/assets/shots/effects.webp)
 
 ### Per-clip effect chains
 
-Stack, reorder, and fine-tune effects beside the preview.
+Stack, reorder, and fine-tune effects beside the preview, chroma key with live color picking included.
 
-![Picking a chroma-key color straight from the preview with the live eyedropper](https://weftcut.com/assets/shots/eyedropper.webp)
+![The Role Mixer metering dialogue, music and SFX during playback, with music at −6 dB and SFX at −3 dB](https://weftcut.com/assets/shots/mixer.webp)
 
-### Chroma key with live picking
+### Mix by role
 
-Sample the key color from the preview, then refine the result in place.
+Balance dialogue, music, SFX, and voiceover with live meters, then cut dead air in one step.
 
 ![A styled caption on the program monitor, with the caption panel listing every cue beside it](https://weftcut.com/assets/shots/captions.webp)
 
@@ -142,13 +142,13 @@ Sample the key color from the preview, then refine the result in place.
 
 Transcribe speech or import SRT, VTT, or ASS, then restyle every caption in one step.
 
-![The Ctrl-K palette matching a search across imported media and the clips already on the timeline](https://weftcut.com/assets/shots/search-palette.webp)
+![The Ctrl-K palette matching one word across a command, imported media, clips on the timeline and a caption](https://weftcut.com/assets/shots/search-palette.webp)
 
 ### Global search
 
 Press Ctrl-K to find commands, media, clips, captions, and markers—even in pinyin.
 
-![The export dialog with codec settings: H.264, HEVC, AV1, ProRes and DNxHR](https://weftcut.com/assets/shots/export.webp)
+![The export dialog's video settings: resolution, frame rate, encoder, codec, bit depth and rate control](https://weftcut.com/assets/shots/export.webp)
 
 ### Professional export
 
@@ -199,7 +199,7 @@ Post-credits A few details
   Yes — free and open source under the MIT license. FFmpeg is bundled under its own LGPL/GPL terms.
 - ### Which agents can I connect?
 
-  Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy one snippet from Settings → Agent, paste it into your client, and the agent can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence.
+  Any MCP client — Claude Desktop, Cursor, Codex, or your own. Copy the setup prompt from Settings → Agent and paste it into your agent; it connects itself and can edit alongside you. WeftCut bundles no AI models — your agent is the intelligence.
 - ### Does it work without an agent?
 
   Yes — it’s a complete editor on its own: timeline, keyframes, effects, captions, motifs, audio mixing, and export up to 10-bit AV1 and ProRes.

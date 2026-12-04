@@ -93,7 +93,7 @@
   "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/WeftCut/WeftCut/tree/main/docs" },
   "screenshot": [
     "https://weftcut.com/assets/shots/editor-hero.webp",
-    "https://weftcut.com/assets/shots/timeline-review.png",
+    "https://weftcut.com/assets/shots/agent-review.webp",
     "https://weftcut.com/assets/shots/curve-editor.webp",
     "https://weftcut.com/assets/shots/effects.webp",
     "https://weftcut.com/assets/shots/captions.webp",
@@ -104,7 +104,7 @@
     "A/B 卷时间线，带胶片缩略图与音频波形",
     "基于 SMPTE 时间码的帧级精确剪辑",
     "关键帧动画，配贝塞尔曲线编辑器",
-    "分层特效链，含绿幕抠像",
+    "片段特效链，含绿幕抠像",
     "字幕支持 SRT、VTT 与 ASS 格式",
     "可由 agent 编写的 Motif 动效图层",
     "按角色分组的音频混音",
@@ -157,7 +157,7 @@
     {
       "@type": "Question",
       "name": "支持接入哪些 agent？",
-      "acceptedAnswer": { "@type": "Answer", "text": "任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制配置并粘贴到客户端，agent 就能与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制设置提示，粘贴给你的 agent，它会自己完成连接，与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。" }
     },
     {
       "@type": "Question",
@@ -343,7 +343,7 @@
         <ul class="cue-list rv" role="list">
           <li>
             <span class="cue-tag">接入</span>
-            <p>设置 → Agent，复制、粘贴，一分钟接入 Claude、Cursor 或任意 MCP 客户端。WeftCut 自带的 Skill harness 会约束 agent 的每一步操作。</p>
+            <p>在设置 → Agent 中复制设置提示，粘贴到 Claude、Codex、Cursor 或任意 MCP 客户端，它会自己完成连接。WeftCut 自带的 Skill harness 会约束 agent 的每一步操作。</p>
           </li>
           <li>
             <span class="cue-tag">洞察</span>
@@ -366,8 +366,8 @@
       </div>
 
       <figure class="film agent-review-shot rv">
-        <img src="/assets/shots/timeline-review.png" width="1760" height="1077" loading="lazy"
-             alt="智能体视图：变更面板列出片段的新增、删除和修改，时间条显示变更与批注范围" />
+        <img src="/assets/shots/agent-review.webp" width="1600" height="852" loading="lazy"
+             alt="agent 剪完一轮后的智能体视图：预览画面旁是变更面板，列出新增、删除和修改的片段，并提供全部批准与全部撤回" />
         <figcaption>智能体视图 — 看着它剪，审阅每次改动</figcaption>
       </figure>
 
@@ -467,8 +467,8 @@
       <div class="feature-grid">
         <article class="fcard fcard-wide rv">
           <figure class="film">
-            <img class="timeline-closeup" src="/assets/shots/timeline-closeup.webp" width="1600" height="202" loading="lazy"
-                 alt="WeftCut 时间线特写：字幕轨、片段的胶片缩略图、音频波形和关键帧曲线轨" />
+            <img class="timeline-closeup" src="/assets/shots/timeline-closeup.webp" width="1554" height="300" loading="lazy"
+                 alt="WeftCut 时间线特写：标记、字幕轨、Motif 标题、音乐波形、B 卷片段的胶片缩略图及其不透明度关键帧曲线" />
           </figure>
           <div class="fcard-body">
             <h3>你的故事，一眼看清</h3>
@@ -490,22 +490,22 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/effects.webp" width="1600" height="852" loading="lazy"
-                 alt="所选片段的特效链上叠加了模糊与色度键" />
+                 alt="所选 B 卷片段的特效链上叠加了模糊与亮度" />
           </figure>
           <div class="fcard-body">
             <h3>逐片段特效链</h3>
-            <p>在预览画面旁叠加、排序并精调特效。</p>
+            <p>在预览画面旁叠加、排序并精调特效，含可实时取色的色度抠像。</p>
           </div>
         </article>
 
         <article class="fcard rv">
           <figure class="film">
-            <img src="/assets/shots/eyedropper.webp" width="1600" height="852" loading="lazy"
-                 alt="用实时吸管从预览画面直接吸取抠像颜色" />
+            <img src="/assets/shots/mixer.webp" width="1600" height="852" loading="lazy"
+                 alt="播放中的角色混音台：对白、音乐、音效实时电平，音乐 −6 dB，音效 −3 dB" />
           </figure>
           <div class="fcard-body">
-            <h3>色度抠像与实时取色</h3>
-            <p>从预览画面吸取键色，就地完成抠像微调。</p>
+            <h3>按角色混音</h3>
+            <p>用实时电平表平衡对白、音乐、音效与配音，一步剪掉空白停顿。</p>
           </div>
         </article>
 
@@ -523,7 +523,7 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/search-palette.webp" width="1600" height="852" loading="lazy"
-                 alt="Ctrl-K 面板在已导入素材与时间线上的片段中同时匹配" />
+                 alt="Ctrl-K 面板用一个词同时匹配命令、已导入素材、时间线上的片段和字幕" />
           </figure>
           <div class="fcard-body">
             <h3>全局搜索</h3>
@@ -534,7 +534,7 @@
         <article class="fcard rv">
           <figure class="film">
             <img src="/assets/shots/export.webp" width="1600" height="852" loading="lazy"
-                 alt="导出对话框及编码设置：H.264、HEVC、AV1、ProRes 与 DNxHR" />
+                 alt="导出对话框的视频设置：分辨率、帧率、编码引擎、编码格式、位深与码率控制" />
           </figure>
           <div class="fcard-body">
             <h3>专业导出</h3>
@@ -617,7 +617,7 @@
         </li>
         <li>
           <h3>支持接入哪些 agent？</h3>
-          <p>任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制配置并粘贴到客户端，agent 就能与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。</p>
+          <p>任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制设置提示，粘贴给你的 agent，它会自己完成连接，与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。</p>
         </li>
         <li>
           <h3>不接 agent 也能用吗？</h3>

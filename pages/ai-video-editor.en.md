@@ -54,7 +54,7 @@ Connect nothing and you still have a complete non-linear editor:
 
 - A/B-roll timeline with filmstrip thumbnails and audio waveforms, frame-aligned to SMPTE timecode
 - Keyframe animation with a bézier curve editor, edited in the timeline
-- Per-layer effect chains, including chroma key with a live eyedropper
+- Per-clip effect chains, including chroma key with a live eyedropper
 - Titles and captions, importing SRT, VTT and ASS as editable layers
 - [Motifs](/motifs/): reusable motion graphics, from titles to 2D drawings and 3D scenes
 - Role-based audio mixing for dialogue, music, effects and voiceover, with live meters and denoise

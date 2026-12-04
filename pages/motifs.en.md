@@ -37,7 +37,7 @@ This is where it gets interesting, because the thing an LLM is genuinely good at
 2. **Preview.** The agent turns the idea into a Motif you can play on the timeline immediately.
 3. **Polish.** Refine it in context — adjust the parameters, or ask for a change — until it is right.
 
-A Motif your agent writes starts as a draft. It can be previewed and placed on the timeline right away, but it joins your library only after you approve it in the Motifs panel. The agent proposes; you decide.
+A Motif your agent writes lives in your project. It plays on the timeline right away, and each revision it makes is a step you can undo. Saving it to your library, for reuse in other projects, waits for your approval in the Motifs panel. The agent proposes; you decide.
 
 Our showcase project includes a portrait drawn stroke by stroke: the outline appears first, followed by hair and accessories. Its controls change the stroke color, line weight, detail level and drawing duration. [Watch the real export on the homepage](/#motifs).
 
@@ -73,7 +73,7 @@ Yes. That is what the describe-preview-polish loop is for: your agent writes a n
 
 ### Can an agent add a Motif to my library on its own?
 
-No. An agent can draft a Motif and place the draft on the timeline, but publishing it to your library is a proposal you approve or reject in the Motifs panel.
+No. An agent can write a Motif in your project and place it on the timeline, but saving it to your library is a proposal you approve or reject in the Motifs panel.
 
 ### Can I reuse a Motif across projects?
 

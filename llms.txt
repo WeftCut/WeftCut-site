@@ -12,13 +12,13 @@
 > and Tacks let the agent pin notes and questions to time ranges for the user
 > to review. It is also a complete human NLE: A/B-roll timeline with
 > filmstrips and waveforms, frame-accurate SMPTE editing, keyframes with bézier
-> curve editor, per-layer effect chains incl. chroma key, captions
+> curve editor, per-clip effect chains incl. chroma key, captions
 > (SRT/VTT/ASS), 2D/3D Motif motion graphics, role-based audio mixing, and
 > H.264/HEVC/AV1/ProRes export up to 10-bit. No bundled models; the
 > intelligence lives in the agent you connect.
 
 - Type: desktop NLE (non-linear editor), Electron + React + Rust (napi-rs) core
-- Agent protocol: bundled stdio bridge, or streamable HTTP on localhost with bearer-token auth
+- Agent protocol: stdio through the bundled `weftcut` command (`weftcut mcp`), or streamable HTTP on localhost with bearer-token auth
 - Tool surface: timeline editing, captions, motion paths, audio, analysis,
   Motifs, history, review (Tacks, rendered frames, a craft-rule check) and export
 - Review: Agent view shows the agent's activity live; Timeline diff compares the

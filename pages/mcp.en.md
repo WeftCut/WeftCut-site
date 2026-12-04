@@ -20,7 +20,7 @@ The MCP catalog covers the editing workflow: timeline changes, motion, captions,
 
 - **Timeline.** Place, move, trim and split clips on an A/B-roll timeline, frame-aligned to SMPTE timecode. `auto_split_by_shot` cuts at every detected shot change; `detect_pauses` finds pauses; `remove_pauses` cuts them and closes the gaps in one undoable edit.
 - **Motion.** Keyframes with bézier easing, tangent controls, motion paths and extrapolation.
-- **Look.** Per-layer effect chains, including chroma key, and transitions between clips.
+- **Look.** Per-clip effect chains, including chroma key, and transitions between clips.
 - **Text.** Styled title layers; `apply_subtitles` lays an SRT, VTT or ASS file out as editable caption layers, and `apply_transcripts` does the same for transcribed speech. Every caption in the project can be restyled in one undoable step.
 - **Motifs.** Parameterised motion graphics — titles, 2D drawings and 3D scenes — that render identically in preview and export. See [Motifs](/motifs/).
 - **Style.** A project's look is data, not the model's habit. `TASTE.md` in the project folder picks a style and overrides its colours, fonts and caption look. New titles, lower thirds and captions take it whichever agent is driving, and `restyle_to_taste` brings placed ones back to it.
@@ -32,7 +32,7 @@ The MCP catalog covers the editing workflow: timeline changes, motion, captions,
 
 ## Connect in a minute
 
-Open Settings → Agent and copy the connection prompt or client configuration. The recommended connection uses the bundled `weftcut-mcp` bridge: its configuration survives app restarts, port changes and token rotations. No separate Node installation is needed.
+Open Settings → Agent and copy the setup prompt into your agent's chat: the agent configures the connection and copies WeftCut's Skill itself. Prefer to do it by hand? The same page shows the configuration for your client. Either way the connection runs through the `weftcut` command the app installs, so it survives app restarts, port changes and token rotations, and your agent can start WeftCut when it is closed. No separate Node installation is needed.
 
 For clients that cannot launch a stdio server, HTTP-direct remains available. Copy the current endpoint and token from the app; do not hard-code a port. The app also ships an agent Skill covering editing and Motif authoring.
 
@@ -71,7 +71,7 @@ If you never connect an agent, nothing is missing. WeftCut is a full desktop NLE
 
 ### Which MCP clients work with WeftCut?
 
-Any of them. Claude Desktop, Cursor and Codex are the ones most people arrive with, but the server implements standard MCP through the bundled stdio bridge or HTTP-direct, so your own client can connect too.
+Any of them. Claude Desktop, Cursor and Codex are the ones most people arrive with, but the server implements standard MCP over the bundled `weftcut` command or HTTP-direct, so your own client can connect too.
 
 ### Does WeftCut include an AI model?
 

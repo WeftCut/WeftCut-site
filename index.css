@@ -1240,7 +1240,7 @@ body.has-lightbox { overflow: hidden; }
 .fcard-wide { grid-column: span 12; }
 .fcard-wide .film img { border-radius: 3px; }
 .fcard-wide .film img.timeline-closeup {
-  aspect-ratio: 1600 / 202;
+  aspect-ratio: 1554 / 300;
   object-fit: cover;
   object-position: bottom;
 }

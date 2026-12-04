@@ -41,7 +41,7 @@ claude · weftcut 真实会话 · 已同步
 
 - 接入
 
-  设置 → Agent，复制、粘贴，一分钟接入 Claude、Cursor 或任意 MCP 客户端。WeftCut 自带的 Skill harness 会约束 agent 的每一步操作。
+  在设置 → Agent 中复制设置提示，粘贴到 Claude、Codex、Cursor 或任意 MCP 客户端，它会自己完成连接。WeftCut 自带的 Skill harness 会约束 agent 的每一步操作。
 - 洞察
 
   让 agent 先看、先听，再开始剪辑：识别镜头与停顿、转写语音、描述画面。可选择本地引擎，或配置云端服务。
@@ -55,7 +55,7 @@ claude · weftcut 真实会话 · 已同步
 - 「在每个镜头切换处把这条素材切开，标上场次。」
 - 「把所有字幕的样式重做一遍——字再大一点，加柔和阴影。」
 
-![智能体视图：变更面板列出片段的新增、删除和修改，时间条显示变更与批注范围](https://weftcut.com/assets/shots/timeline-review.png)
+![agent 剪完一轮后的智能体视图：预览画面旁是变更面板，列出新增、删除和修改的片段，并提供全部批准与全部撤回](https://weftcut.com/assets/shots/agent-review.webp)
 
 *智能体视图 — 看着它剪，审阅每次改动*
 
@@ -112,7 +112,7 @@ agent 会把想法做成 Motif，直接放到时间线上播放。
 
 *播放 · 拖动 · 编组 · 切刀 · 修剪 · 关键帧 · 特效 · CTRL-K → 导出*
 
-![WeftCut 时间线特写：字幕轨、片段的胶片缩略图、音频波形和关键帧曲线轨](https://weftcut.com/assets/shots/timeline-closeup.webp)
+![WeftCut 时间线特写：标记、字幕轨、Motif 标题、音乐波形、B 卷片段的胶片缩略图及其不透明度关键帧曲线](https://weftcut.com/assets/shots/timeline-closeup.webp)
 
 ### 你的故事，一眼看清
 
@@ -124,17 +124,17 @@ agent 会把想法做成 Motif，直接放到时间线上播放。
 
 通过贝塞尔曲线、运动路径和切线控制，塑造每一段运动。
 
-![所选片段的特效链上叠加了模糊与色度键](https://weftcut.com/assets/shots/effects.webp)
+![所选 B 卷片段的特效链上叠加了模糊与亮度](https://weftcut.com/assets/shots/effects.webp)
 
 ### 逐片段特效链
 
-在预览画面旁叠加、排序并精调特效。
+在预览画面旁叠加、排序并精调特效，含可实时取色的色度抠像。
 
-![用实时吸管从预览画面直接吸取抠像颜色](https://weftcut.com/assets/shots/eyedropper.webp)
+![播放中的角色混音台：对白、音乐、音效实时电平，音乐 −6 dB，音效 −3 dB](https://weftcut.com/assets/shots/mixer.webp)
 
-### 色度抠像与实时取色
+### 按角色混音
 
-从预览画面吸取键色，就地完成抠像微调。
+用实时电平表平衡对白、音乐、音效与配音，一步剪掉空白停顿。
 
 ![节目监视器上带样式的字幕，旁边的字幕面板逐条列出每一句](https://weftcut.com/assets/shots/captions.webp)
 
@@ -142,13 +142,13 @@ agent 会把想法做成 Motif，直接放到时间线上播放。
 
 转写语音，或导入 SRT、VTT、ASS，一步统一所有字幕样式。
 
-![Ctrl-K 面板在已导入素材与时间线上的片段中同时匹配](https://weftcut.com/assets/shots/search-palette.webp)
+![Ctrl-K 面板用一个词同时匹配命令、已导入素材、时间线上的片段和字幕](https://weftcut.com/assets/shots/search-palette.webp)
 
 ### 全局搜索
 
 按下 Ctrl-K，搜索命令、素材、片段、字幕与标记，也支持拼音。
 
-![导出对话框及编码设置：H.264、HEVC、AV1、ProRes 与 DNxHR](https://weftcut.com/assets/shots/export.webp)
+![导出对话框的视频设置：分辨率、帧率、编码引擎、编码格式、位深与码率控制](https://weftcut.com/assets/shots/export.webp)
 
 ### 专业导出
 
@@ -199,7 +199,7 @@ WeftCut 的开发全程公开，任何人都可免费使用、查看和扩展。
   是的。WeftCut 免费使用，并基于 MIT 许可证开源；随附的 FFmpeg 遵循其自身的 LGPL/GPL 许可条款。
 - ### 支持接入哪些 agent？
 
-  任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制配置并粘贴到客户端，agent 就能与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。
+  任何支持 MCP 的客户端都可以，包括 Claude Desktop、Cursor、Codex，也包括你自己开发的客户端。在「设置 → Agent」中复制设置提示，粘贴给你的 agent，它会自己完成连接，与你协同剪辑。WeftCut 不内置 AI 模型，智能能力来自你接入的 agent。
 - ### 不接 agent 也能用吗？
 
   能。WeftCut 本身就是一款完整的剪辑软件，提供时间线、关键帧、特效、字幕、Motif、音频混音，并支持 10 位 AV1、ProRes 等格式导出。
