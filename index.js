@@ -605,16 +605,41 @@
     let opener = null;
     let background = [];
 
-    const close = () => {
-      if (!overlay) return;
+    // Opening projects the still: where the browser has view transitions, the
+    // card's still and the overlay's picture share one transition name, so the
+    // frame flies from its place on the page to the screen and back. Only one
+    // element may hold the name in each snapshot, hence the hand-off inside
+    // the update callback.
+    const projects = !reduced && typeof document.startViewTransition === "function";
+    const project = (from, update, to) => {
+      if (!projects || !from || !to) { update(); return; }
+      from.style.viewTransitionName = "projected-still";
+      const vt = document.startViewTransition(() => {
+        from.style.viewTransitionName = "";
+        update();
+        to().style.viewTransitionName = "projected-still";
+      });
+      vt.finished.finally(() => { to().style.viewTransitionName = ""; });
+    };
+
+    const teardown = () => {
       overlay.remove();
       overlay = null;
       background.forEach((el) => { el.inert = false; });
       background = [];
       document.body.classList.remove("has-lightbox");
       document.removeEventListener("keydown", onKeydown);
-      if (opener) opener.focus();
+    };
+
+    const close = () => {
+      if (!overlay) return;
+      const back = opener;
       opener = null;
+      // Focus can only go back once the page is no longer inert.
+      project(overlay.querySelector("img"), () => {
+        teardown();
+        if (back) back.focus({ preventScroll: true });
+      }, back ? () => back : null);
     };
 
     function onKeydown(e) {
@@ -628,8 +653,16 @@
       }
     }
 
+    // The edge print under the projected frame: the still's own caption, or
+    // the heading of the card it sits in.
+    const titleOf = (img) => {
+      const caption = img.closest("figure")?.querySelector("figcaption");
+      const heading = img.closest("article, aside")?.querySelector("h3");
+      return (caption || heading)?.textContent.trim() || "";
+    };
+
     const open = (img) => {
-      close();
+      if (overlay) teardown();
       opener = img;
       overlay = document.createElement("div");
       overlay.className = "lightbox";
@@ -642,10 +675,19 @@
       // what the reader just activated.
       overlay.setAttribute("aria-label", img.alt || "");
 
+      const frame = document.createElement("figure");
       const full = document.createElement("img");
       full.src = img.currentSrc || img.src;
       full.alt = img.alt;
-      overlay.appendChild(full);
+      frame.appendChild(full);
+      const title = titleOf(img);
+      if (title) {
+        const edge = document.createElement("figcaption");
+        edge.textContent = title;
+        edge.setAttribute("aria-hidden", "true");
+        frame.appendChild(edge);
+      }
+      overlay.appendChild(frame);
 
       const closeButton = document.createElement("button");
       closeButton.type = "button";
@@ -659,15 +701,18 @@
 
       // Anywhere off the picture closes it; the picture itself does not.
       overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) close();
+        if (e.target === overlay || e.target === frame) close();
       });
 
-      background = [...document.body.children].filter((el) => !el.inert);
-      background.forEach((el) => { el.inert = true; });
-      document.body.classList.add("has-lightbox");
-      document.body.appendChild(overlay);
-      document.addEventListener("keydown", onKeydown);
-      closeButton.focus();
+      overlay.classList.toggle("lightbox-vt", projects);
+      project(img, () => {
+        background = [...document.body.children].filter((el) => !el.inert);
+        background.forEach((el) => { el.inert = true; });
+        document.body.classList.add("has-lightbox");
+        document.body.appendChild(overlay);
+        document.addEventListener("keydown", onKeydown);
+        closeButton.focus();
+      }, () => full);
     };
 
     for (const img of zoomable) {
