@@ -942,13 +942,28 @@ h3 { font-size: 16.5px; font-weight: 650; letter-spacing: 0.01em; }
 
 /* ---------- film frame (sprocket mount) ----------
    The perforations are the frame: the still sits in them with no stroke or
-   shadow of its own, the way a frame sits on a strip. */
+   shadow of its own, the way a frame sits on a strip. --backlight (0–1) is
+   the lamp behind the strip; the hover below turns it up. It is a registered
+   number so the light can fade, and every colour it drives is derived from
+   it, so at 0 the strip is exactly the unlit one. */
+@property --backlight {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 .film {
+  --perf-hole: color-mix(in srgb, var(--ink), rgb(214, 160, 96) calc(var(--backlight) * 30%));
   position: relative;
-  background: var(--raised);
+  background:
+    radial-gradient(ellipse 62% 75% at 50% 50%,
+      rgb(255 178 104 / calc(var(--backlight) * 0.13)),
+      rgb(255 150 80 / calc(var(--backlight) * 0.05)) 62%,
+      transparent 88%),
+    var(--raised);
   border: 1px solid var(--border2);
   border-radius: 6px;
   padding: 20px 12px;
+  transition: --backlight 520ms ease-out;
 }
 .film::before,
 .film::after {
@@ -956,7 +971,7 @@ h3 { font-size: 16.5px; font-weight: 650; letter-spacing: 0.01em; }
   position: absolute;
   left: 10px; right: 10px;
   height: 9px;
-  background-image: radial-gradient(circle at 5px 4.5px, var(--ink) 0 2.6px, rgba(255, 255, 255, 0.05) 3.1px, transparent 3.6px);
+  background-image: radial-gradient(circle at 5px 4.5px, var(--perf-hole) 0 2.6px, rgba(255, 255, 255, 0.05) 3.1px, transparent 3.6px);
   background-size: 26px 9px;
   background-repeat: repeat-x;
   background-position: left center;
@@ -984,39 +999,16 @@ h3 { font-size: 16.5px; font-weight: 650; letter-spacing: 0.01em; }
   cursor: zoom-in;
   transition: border-color 160ms ease, filter 160ms ease;
 }
-/* Pointing at a still switches on the lamp behind that one frame. Warm light
-   comes through it, brightest at the centre and falling off to the edges, and
-   a little of it spills past the frame onto the strip. Nothing lifts or gains
-   a stroke — the card already lifts. The lamp comes up quickly and cools more
-   slowly, the way a bulb does. index.js wraps each zoomable film still in a
-   .film-gate to carry the light; without JS there is no gate and no cue. */
-.film-gate {
-  position: relative;
-  display: block;
-  border-radius: 2px;
-  transition: box-shadow 520ms ease-out;
-}
-.film-gate::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(ellipse 70% 80% at 50% 46%,
-    rgba(255, 226, 182, 0.30), rgba(255, 190, 120, 0.13) 42%,
-    rgba(255, 160, 90, 0.05) 72%, transparent);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 520ms ease-out;
-}
-.film-gate:has(img:is(:hover, :focus-visible)) {
-  box-shadow: 0 0 26px rgba(255, 176, 100, 0.16), 0 0 6px rgba(255, 204, 150, 0.14);
+/* Pointing at a still switches on the lamp behind the strip: warm light comes
+   through the film base around the frame, brightest next to it and fading
+   toward the edges, and the perforations warm a little with it. The frame
+   itself barely changes. Nothing lifts or gains a stroke — the card already
+   lifts. The lamp comes up quickly and cools more slowly, the way a bulb does. */
+.film:has(img[role="button"]:is(:hover, :focus-visible)) {
+  --backlight: 1;
   transition-duration: 240ms;
 }
-.film-gate:has(img:is(:hover, :focus-visible))::after {
-  opacity: 1;
-  transition: opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
+.film img[role="button"]:hover { filter: brightness(1.03); }
 .motif-controls-shot img[role="button"]:hover {
   border-color: rgba(230, 233, 239, 0.3);
   filter: brightness(1.07);
@@ -1289,7 +1281,7 @@ body.has-lightbox { overflow: hidden; }
   border-bottom: 1px solid var(--border);
   border-radius: 9px 9px 0 0;
 }
-.fcard .film::before, .fcard .film::after { height: 7px; background-size: 20px 7px; background-image: radial-gradient(circle at 4px 3.5px, var(--ink) 0 2px, rgba(255,255,255,0.05) 2.5px, transparent 3px); }
+.fcard .film::before, .fcard .film::after { height: 7px; background-size: 20px 7px; background-image: radial-gradient(circle at 4px 3.5px, var(--perf-hole) 0 2px, rgba(255,255,255,0.05) 2.5px, transparent 3px); }
 .fcard .film::before { top: 4px; }
 .fcard .film::after { bottom: 4px; }
 .fcard-body { padding: 18px 22px 0; }

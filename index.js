@@ -716,14 +716,6 @@
     };
 
     for (const img of zoomable) {
-      // A film still gets a gate to carry the backlight its hover switches on
-      // (index.css, .film-gate); the image cannot draw over itself.
-      if (img.parentElement.classList.contains("film")) {
-        const gate = document.createElement("span");
-        gate.className = "film-gate";
-        img.before(gate);
-        gate.appendChild(img);
-      }
       img.setAttribute("role", "button");
       img.setAttribute("tabindex", "0");
       img.setAttribute("aria-haspopup", "dialog");
