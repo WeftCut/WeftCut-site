@@ -69,7 +69,9 @@ or `sitemap.xml` stops the release rather than shipping.
 CI (`.github/workflows/site.yml`) does this for you. Every pull request runs
 `npm run dist`; every push to `main` runs `npm run deploy`, then
 `purge-cache.mjs --apply` against the commit `main` was at before the push (see
-the next section). It reads two repository secrets and one variable:
+the next section). The deploy job runs in the `production` environment, whose
+deployment branches are limited to `main`, and reads two secrets and one
+variable from it:
 
 - `CLOUDFLARE_API_TOKEN`: the "Edit Cloudflare Workers" template plus
   Zone → Cache Purge → Purge, scoped to the site's account and zone.

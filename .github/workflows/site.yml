@@ -4,8 +4,9 @@
 # (purge-cache.mjs explains why those keep a stale header set) and prove the
 # new set is live.
 #
-# Secrets: CLOUDFLARE_API_TOKEN (Workers deploy + Zone → Cache Purge on the
-# site's zone) and CLOUDFLARE_ACCOUNT_ID. Variable: CLOUDFLARE_ZONE_ID.
+# Everything Cloudflare lives in the `production` environment, which only main
+# may deploy to: secrets CLOUDFLARE_API_TOKEN (Workers deploy + Zone → Cache
+# Purge on the site's zone) and CLOUDFLARE_ACCOUNT_ID, variable CLOUDFLARE_ZONE_ID.
 name: site
 
 on:
@@ -34,6 +35,7 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    environment: production
     # One deploy at a time, and never cut one off halfway: a newer push waits.
     concurrency:
       group: deploy
