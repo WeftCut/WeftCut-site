@@ -952,32 +952,56 @@ h3 { font-size: 16.5px; font-weight: 650; letter-spacing: 0.01em; }
   initial-value: 0;
 }
 .film {
-  --perf-hole: color-mix(in srgb, var(--ink), rgb(214, 160, 96) calc(var(--backlight) * 30%));
+  /* One perforation tile, and the ring of glare the lamp throws around its
+     edge. The glare tile is taller than the hole tile so the ring is not
+     clipped; both share the hole's centre. */
+  --perf: radial-gradient(circle at 5px 4.5px, var(--ink) 0 2.6px, rgba(255, 255, 255, 0.05) 3.1px, transparent 3.6px);
+  --perf-glare: radial-gradient(circle at 5px 6.5px, transparent 0 2.1px, #000 2.7px, rgb(0 0 0 / 0.4) 3.8px, transparent 6.5px);
+  /* The lamp's falloff: brightest behind the middle of the frame, fading
+     toward the ends. The film base and the perforation glare both use it. */
+  --lamp: radial-gradient(ellipse 90% 125% at 50% 50%, rgb(255 190 120), rgb(255 160 90 / 0.45) 50%, transparent 100%);
   position: relative;
   background:
-    radial-gradient(ellipse 62% 75% at 50% 50%,
+    radial-gradient(ellipse 90% 125% at 50% 50%,
       rgb(255 178 104 / calc(var(--backlight) * 0.13)),
-      rgb(255 150 80 / calc(var(--backlight) * 0.05)) 62%,
-      transparent 88%),
+      rgb(255 150 80 / calc(var(--backlight) * 0.06)) 50%,
+      transparent 100%),
     var(--raised);
   border: 1px solid var(--border2);
   border-radius: 6px;
   padding: 20px 12px;
   transition: --backlight 520ms ease-out;
 }
+/* ::before carries both rows of holes; ::after is the glare: the lamp's
+   falloff, masked to a ring around every hole, so a hole near the middle
+   flares more than one at the end. Neither may take the pointer from the
+   still they frame. */
 .film::before,
 .film::after {
   content: "";
   position: absolute;
-  left: 10px; right: 10px;
-  height: 9px;
-  background-image: radial-gradient(circle at 5px 4.5px, var(--perf-hole) 0 2.6px, rgba(255, 255, 255, 0.05) 3.1px, transparent 3.6px);
+  pointer-events: none;
+}
+.film::before {
+  inset: 5px 10px;
+  background-image: var(--perf), var(--perf);
   background-size: 26px 9px;
   background-repeat: repeat-x;
-  background-position: left center;
+  background-position: left top, left bottom;
 }
-.film::before { top: 5px; }
-.film::after { bottom: 5px; }
+.film::after {
+  inset: 3px 10px;
+  background: var(--lamp);
+  -webkit-mask-image: var(--perf-glare), var(--perf-glare);
+  mask-image: var(--perf-glare), var(--perf-glare);
+  -webkit-mask-size: 26px 13px;
+  mask-size: 26px 13px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: left top, left bottom;
+  mask-position: left top, left bottom;
+  opacity: calc(var(--backlight) * 0.55);
+}
 .film img {
   display: block;
   border-radius: 2px;
@@ -1001,7 +1025,7 @@ h3 { font-size: 16.5px; font-weight: 650; letter-spacing: 0.01em; }
 }
 /* Pointing at a still switches on the lamp behind the strip: warm light comes
    through the film base around the frame, brightest next to it and fading
-   toward the edges, and the perforations warm a little with it. The frame
+   toward the edges, and flares around the edge of each perforation. The frame
    itself barely changes. Nothing lifts or gains a stroke — the card already
    lifts. The lamp comes up quickly and cools more slowly, the way a bulb does. */
 .film:has(img[role="button"]:is(:hover, :focus-visible)) {
@@ -1281,9 +1305,12 @@ body.has-lightbox { overflow: hidden; }
   border-bottom: 1px solid var(--border);
   border-radius: 9px 9px 0 0;
 }
-.fcard .film::before, .fcard .film::after { height: 7px; background-size: 20px 7px; background-image: radial-gradient(circle at 4px 3.5px, var(--perf-hole) 0 2px, rgba(255,255,255,0.05) 2.5px, transparent 3px); }
-.fcard .film::before { top: 4px; }
-.fcard .film::after { bottom: 4px; }
+.fcard .film {
+  --perf: radial-gradient(circle at 4px 3.5px, var(--ink) 0 2px, rgba(255, 255, 255, 0.05) 2.5px, transparent 3px);
+  --perf-glare: radial-gradient(circle at 4px 5.5px, transparent 0 1.6px, #000 2.1px, rgb(0 0 0 / 0.4) 3px, transparent 5.2px);
+}
+.fcard .film::before { inset: 4px 10px; background-size: 20px 7px; }
+.fcard .film::after { inset: 2px 10px; -webkit-mask-size: 20px 11px; mask-size: 20px 11px; }
 .fcard-body { padding: 18px 22px 0; }
 .fcard-body h3 { margin-bottom: 8px; }
 .fcard-body p { color: var(--dim); font-size: 13.5px; line-height: 1.7; }
