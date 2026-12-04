@@ -116,7 +116,7 @@ You keep the precision and control of a serious desktop editor. Your agent gets 
 
 ### Your story, clear at a glance
 
-A professional timeline that works the way you expect.
+A/B-roll rows with filmstrips and waveforms, frame-accurate trims, linked audio and video, groups and nested compositions.
 
 ![The in-timeline curve editor showing keyframes connected by a smooth easing curve](https://weftcut.com/assets/shots/curve-editor.webp)
 
