@@ -204,8 +204,9 @@ mediabunny containers · MCP over streamable HTTP.
   Ridge" (procedurally rendered footage, scripted captions, a "Demo agent" MCP
   client for the agent edits): editor-hero, timeline-closeup (1554×300 crop),
   curve-editor, effects, captions, mixer, search-palette, export, and
-  agent-review (Agent view, Changes tab). Older captures kept for subpages or
-  archive: connect-agent, motif-live, agent-mode, eyedropper.
+  agent-review (Agent view, Changes tab). The older captures (connect-agent,
+  motif-live, agent-mode, eyedropper, timeline-review.png) were removed with
+  this refresh: nothing referenced them.
 - assets/video/motif-portrait.mp4 (+ motif-portrait-poster.jpg): 4.8-second
   excerpt (10.25–15.05 s) from the existing WeftCut 能力展示 project export.
   A 2D portrait draws stroke by stroke, including hair and accessories.

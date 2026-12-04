@@ -325,12 +325,12 @@ Everything on the page is a real capture of the shipping app, not a mockup:
   summary — timestamps remapped to the compressed video timeline. The page
   replays it as a terminal, synced to the video.
 - `assets/video/nle-tour.mp4` — human-style interactions (playback, ruler
-  scrub, zoom, pre-compose into a Group and open it, blade split, trim,
+  scrub, zoom, pre-compose into a Group, open it and undo it, blade split, trim,
   keyframe lanes, effect chain, Ctrl+K → export) driven via CDP input with an
   in-page cursor.
-- `assets/shots/*.webp` — `page.screenshot` stills of the app's panels
-  (agent mode, the Agent settings panel and its shipped Skill, a draft Motif
-  rendering on the timeline, export settings, eyedropper, …).
+- `assets/shots/*.webp` — 1600×852 stills of the editor, recaptured on the
+  Aurora Ridge demo project (editor, timeline close-up, curves, effects,
+  captions, role mixer, search, export, and Agent view's Changes tab).
 - `assets/video/motif-showcase.mp4` (+ poster) — a real five-second WeftCut
   export combining Text FX, a lower third, and a countdown. The page plays it
   once when Scene 02 enters view.
