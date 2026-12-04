@@ -1,0 +1,63 @@
+# Pull requests: assemble and verify the deploy bundle (stale generated pages,
+# broken references and the hreflang rule all fail `npm run dist`).
+# main: deploy, then purge the URLs whose headers changed without their bodies
+# (purge-cache.mjs explains why those keep a stale header set) and prove the
+# new set is live.
+#
+# Everything Cloudflare lives in the `production` environment, which only main
+# may deploy to: secrets CLOUDFLARE_API_TOKEN (Workers deploy + Zone → Cache
+# Purge on the site's zone) and CLOUDFLARE_ACCOUNT_ID, variable CLOUDFLARE_ZONE_ID.
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: check-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    # One deploy at a time, and never cut one off halfway: a newer push waits.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # purge-cache.mjs diffs against the commit main was at before this push.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Deploy
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # A manual run has no "before"; a push that created the branch has a zero one.
+      - name: Purge headers that changed without their bodies
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: node purge-cache.mjs "$BEFORE" --apply
+        env:
+          BEFORE: ${{ github.event.before }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}

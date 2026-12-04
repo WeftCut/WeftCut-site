@@ -25,6 +25,8 @@ build-dist.mjs      assembles dist/ (the deploy bundle) from an allowlist, then 
 worker.js           the one piece of server code: Accept: text/markdown negotiation
 wrangler.jsonc      Cloudflare Workers config — static assets + that one Worker
 _headers            response headers Cloudflare applies to the deployed site
+purge-cache.mjs     which URLs a _headers edit leaves stale; --apply purges and verifies them
+.github/workflows/  CI: check every PR, deploy + purge every push to main
 .well-known/        agent discovery documents, see Agent discovery below
 dist/               GENERATED — do not commit; run `npm run dist`
 package.json        npm start
@@ -64,6 +66,21 @@ npm run deploy     # same, then publish
 `deploy` gates on `npm run check` first, so a stale `zh/index.html`, `index.md`
 or `sitemap.xml` stops the release rather than shipping.
 
+CI (`.github/workflows/site.yml`) does this for you. Every pull request runs
+`npm run dist`; every push to `main` runs `npm run deploy`, then
+`purge-cache.mjs --apply` against the commit `main` was at before the push (see
+the next section). The deploy job runs in the `production` environment, whose
+deployment branches are limited to `main`, and reads two secrets and one
+variable from it:
+
+- `CLOUDFLARE_API_TOKEN`: the "Edit Cloudflare Workers" template plus
+  Zone → Cache Purge → Purge, scoped to the site's account and zone.
+- `CLOUDFLARE_ACCOUNT_ID`: Workers & Pages overview.
+- `CLOUDFLARE_ZONE_ID` (a variable, not a secret): the zone's Overview page.
+
+A manual run (Actions → site → Run workflow) deploys without purging; it has
+no previous commit to diff against.
+
 The repo root is the site root, which is what lets `npm start` work with no build
 step — but it can't be handed to a CDN as-is (`.work/` alone is 130 MB of raw
 captures, and `README.md` / `CONTENT.md` are working notes). So `build-dist.mjs`
@@ -93,15 +110,20 @@ Cloudflare keeps its stored header set, including the header just fixed.
 `wrangler deploy` reports Success either way, because no asset body was uploaded.
 
 A path whose body changed in the same deploy picks the new headers up unaided;
-the rest need a manual purge. `node .work/harness/purge-list.mjs` works out
-which is which — it diffs the `_headers` blocks against `HEAD` (or any ref),
-subtracts the paths whose bodies changed, drops the patterns Custom Purge can't
-take a literal URL for, and prints what's left. Purging needs a Zone:Cache Purge
-token, which wrangler's OAuth token does not carry, so it is a dashboard action:
-Caching → Configuration → Purge Cache → Custom Purge. Confirm the new rule is
-actually live first by fetching the path with a throwaway query string
-(`?cb=1`) — a distinct URL bypasses the stored header set, which is how you
-tell a stale cache apart from a rule that never deployed.
+the rest need a purge. `node purge-cache.mjs` works out which is which — it
+diffs the `_headers` blocks against `HEAD` (or any ref), subtracts the paths
+whose bodies changed, and prints what's left. CI then runs it with `--apply`:
+it first fetches each URL with a throwaway query string (`?cb=…`), a distinct
+cache key that bypasses the stored set, and fails without purging if the new
+rule isn't served even there — that is a rule that never deployed, not a stale
+cache. Otherwise it purges those URLs (or the whole zone, when a pattern block
+such as `/assets/*` changed, since Custom Purge takes only literal URLs) and
+fails unless every one then serves the new set.
+
+Purging needs a Zone → Cache Purge token, which wrangler's OAuth token does not
+carry. After a deploy from your own machine, either run
+`CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ZONE_ID=… node purge-cache.mjs <ref> --apply`
+or purge by hand: Caching → Configuration → Purge Cache → Custom Purge.
 
 The production domain `https://weftcut.com` is written out in `index.html`
 (canonical, OG, JSON-LD), `_headers` (canonical + hreflang), `robots.txt`, and
